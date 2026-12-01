@@ -195,8 +195,6 @@ public class Server extends PingableObject implements ITimeoutable {
 		serverStatusPort = retrieveStatusPort();
 		publisherProxyPort = retrievePublisherProxyPort();
 		subscriberProxyPort = retrieveSubscriberProxyPort();
-		
-		System.out.println("Got proxy ports " + responderProxyPort + ", " + publisherProxyPort + ", " + subscriberProxyPort);
 	}
 	
 	private int getAvailableTimeout() {
