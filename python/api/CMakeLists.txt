@@ -25,25 +25,27 @@ add_zeromq_library()
 # Find cameo-api-cpp is required for the package generation but not for the global build. 
 find_package(cameo-api-cpp 4.0.0 CONFIG)
 find_package(Python COMPONENTS Interpreter Development)
-find_package(pybind11 2.9 CONFIG)
+#find_package(pybind11 2.9 CONFIG)
+find_package(nanobind CONFIG REQUIRED)
 
-if(NOT pybind11_FOUND)
-  message(STATUS "Using pybind11 from GIT repository")
-  FetchContent_Declare(pybind11
-	GIT_REPOSITORY https://github.com/pybind/pybind11.git
-	GIT_TAG v3.0.4
-	GIT_SHALLOW True
-	)
-  FetchContent_GetProperties(pybind11)
-  if(NOT pybind11_POPULATED)
-	FetchContent_Populate(pybind11)
-	add_subdirectory(${pybind11_SOURCE_DIR} ${pybind11_BINARY_DIR})
-	mark_as_advanced(PYBIND11_TEST)
-	mark_as_advanced(PYBIND11_INSTALL)
-  endif()
-endif()
+#if(NOT pybind11_FOUND)
+#  message(STATUS "Using pybind11 from GIT repository")
+#  FetchContent_Declare(pybind11
+#	GIT_REPOSITORY https://github.com/pybind/pybind11.git
+#	GIT_TAG v3.0.4
+#	GIT_SHALLOW True
+#	)
+#  FetchContent_GetProperties(pybind11)
+#  if(NOT pybind11_POPULATED)
+#	FetchContent_Populate(pybind11)
+#	add_subdirectory(${pybind11_SOURCE_DIR} ${pybind11_BINARY_DIR})
+#	mark_as_advanced(PYBIND11_TEST)
+#	mark_as_advanced(PYBIND11_INSTALL)
+#  endif()
+#endif()
 
-pybind11_add_module(cameopy src/Application.cpp)
+#pybind11_add_module(cameopy src/Application.cpp)
+nanobind_add_module(cameopy src/Application.cpp)
 
 if(NOT BUILD_SHARED_LIBS)
   target_compile_definitions(cameopy PUBLIC CAMEO_STATIC)

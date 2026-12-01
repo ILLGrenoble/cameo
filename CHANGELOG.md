@@ -3,7 +3,8 @@
 
 * Implementation of the multiple servers behind the same proxy. Endpoints in the console application and Server constructors in APIs use the syntax *tcp://hostname:port:pport* with *pport* being the proxy port.
 * Option USE_PROXY is no longer used in Server classes.
-* Removed py::call_guard<py::gil_scoped_release>() in python functions that return a py::bytes object.
+* Migrated from pybind11 to nanobind for the Python bindings.
+* Removed nb::call_guard<nb::gil_scoped_release>() in Python functions that return a nb::bytes object.
 
 3.2.1
 -----

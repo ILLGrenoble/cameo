@@ -44,7 +44,7 @@ for i in range(numberOfTimes):
     print("Response 2 is", response)
     
     # Send a two-parts message.
-    requester.sendTwoParts("first", "second")
+    requester.publish("first", "second")
     
     response = requester.receiveString()
     print("Response is", response)
