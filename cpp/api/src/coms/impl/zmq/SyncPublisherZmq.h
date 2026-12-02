@@ -25,7 +25,7 @@ public:
 
 	virtual void sendSync();
 	virtual void send(const std::string& data);
-	virtual void sendTwoParts(const std::string& data1, const std::string& data2);
+	virtual void send(const std::string& data1, const std::string& data2);
 	virtual void setEnd();
 
 private:

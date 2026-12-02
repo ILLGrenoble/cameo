@@ -125,7 +125,7 @@ public:
 	 * \param request1 The first part of the request.
 	 * \param request2 The seconds part of the request.
 	 */
-	void sendTwoParts(const std::string &request1, const std::string &request2);
+	void send(const std::string &request1, const std::string &request2);
 
 	/**
 	 * Returns a string or nothing if the requester is canceled or a timeout occurred.
@@ -134,13 +134,13 @@ public:
 	std::optional<std::string> receive();
 
 	/**
-	 * Starts a request. Should only be used with send() or sendTwoParts() and multiple receive().
+	 * Starts a request. Should only be used with send() and multiple receive().
 	 * A call to endRequest() must be done after the multiple receive().
 	 */
 	void startRequest();
 
 	/**
-	 * Ends a request with one send() or sendTwoParts() and multiple receive().
+	 * Ends a request with one send() and multiple receive().
 	 * Must be called after startRequest().
 	 */
 	void endRequest();

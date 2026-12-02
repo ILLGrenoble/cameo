@@ -193,8 +193,8 @@ void Requester::send(const std::string& request) {
 	m_impl->send(request);
 }
 
-void Requester::sendTwoParts(const std::string& request1, const std::string& request2) {
-	m_impl->sendTwoParts(request1, request2);
+void Requester::send(const std::string& request1, const std::string& request2) {
+	m_impl->send(request1, request2);
 }
 
 std::optional<std::string> Requester::receive() {
@@ -217,7 +217,7 @@ std::optional<std::string> Requester::request(const std::string& request) {
 
 std::optional<std::string> Requester::request(const std::string& requestPart1, const std::string& requestPart2) {
 	std::unique_lock<std::mutex> lock(m_mutex);
-	m_impl->sendTwoParts(requestPart1, requestPart2);
+	m_impl->send(requestPart1, requestPart2);
 	return m_impl->receive();
 }
 

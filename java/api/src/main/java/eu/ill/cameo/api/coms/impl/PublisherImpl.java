@@ -19,7 +19,7 @@ public interface PublisherImpl {
 	void sendSync();
 	void send(byte[] data);
 	void send(String data);
-	void sendTwoParts(byte[] data1, byte[] data2);
+	void send(byte[] data1, byte[] data2);
 	void sendEnd();
 	boolean hasEnded();
 	void ping();

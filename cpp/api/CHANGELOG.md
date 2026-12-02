@@ -4,6 +4,7 @@
 * Changed logger lines.
 * Implementation of the multiple servers behind the same proxy.
 * Option USE_PROXY is no longer used in Server class.
+* Renamed sendTwoParts() functions into send().
 
 3.3.0
 -----

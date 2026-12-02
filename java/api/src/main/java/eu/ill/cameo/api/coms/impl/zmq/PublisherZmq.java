@@ -95,7 +95,7 @@ public class PublisherZmq implements PublisherImpl {
 		publisher.send(result, 0);
 	}
 	
-	public void sendTwoParts(byte[] data1, byte[] data2) {
+	public void send(byte[] data1, byte[] data2) {
 	
 		publisher.sendMore(publisherIdentity);
 	

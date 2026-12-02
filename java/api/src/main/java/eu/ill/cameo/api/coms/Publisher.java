@@ -270,8 +270,8 @@ public class Publisher extends PingableObject implements ICancelable {
 	 * \param data1 The first part.
 	 * \param data2 The second part.
 	 */		
-	public void sendTwoParts(byte[] data1, byte[] data2) {
-		impl.sendTwoParts(data1, data2);
+	public void send(byte[] data1, byte[] data2) {
+		impl.send(data1, data2);
 	}
 	
 	/**
@@ -320,7 +320,7 @@ public class Publisher extends PingableObject implements ICancelable {
 		
 		lock.lock();
 		try {
-			impl.sendTwoParts(messagePart1, messagePart2);
+			impl.send(messagePart1, messagePart2);
 		}
 		finally {
 			lock.unlock();

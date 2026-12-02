@@ -271,15 +271,15 @@ NB_MODULE(cameopy, m) {
 										throw nb::type_error("Expected str or bytes");
 									}
 								}, "message"_a, nb::call_guard<nb::gil_scoped_release>())
-		.def("sendTwoParts", [](Publisher& publisher, nb::handle data1, nb::handle data2) {
+		.def("send", [](Publisher& publisher, nb::handle data1, nb::handle data2) {
 									if (nb::isinstance<nb::str>(data1) and nb::isinstance<nb::str>(data2)) {
-										publisher.sendTwoParts(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
+										publisher.send(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
 									}
 									else if (nb::isinstance<nb::bytes>(data1) and nb::isinstance<nb::bytes>(data2)) {
 
 										nb::bytes b1 = nb::cast<nb::bytes>(data1);
 										nb::bytes b2 = nb::cast<nb::bytes>(data2);
-										publisher.sendTwoParts(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
+										publisher.send(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
 									}
 									else {
 										throw nb::type_error("Expected str or bytes");
@@ -403,15 +403,15 @@ NB_MODULE(cameopy, m) {
 										throw nb::type_error("Expected str or bytes");
 									}
 								}, "message"_a, nb::call_guard<nb::gil_scoped_release>())
-		.def("sendTwoParts", [](Requester& requester, nb::handle data1, nb::handle data2) {
+		.def("send", [](Requester& requester, nb::handle data1, nb::handle data2) {
 									if (nb::isinstance<nb::str>(data1) and nb::isinstance<nb::str>(data2)) {
-										requester.sendTwoParts(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
+										requester.send(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
 									}
 									else if (nb::isinstance<nb::bytes>(data1) and nb::isinstance<nb::bytes>(data2)) {
 
 										nb::bytes b1 = nb::cast<nb::bytes>(data1);
 										nb::bytes b2 = nb::cast<nb::bytes>(data2);
-										requester.sendTwoParts(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
+										requester.send(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
 									}
 									else {
 										throw nb::type_error("Expected str or bytes");

@@ -98,7 +98,7 @@ public:
 	 * \param data1 The first part.
 	 * \param data2 The second part.
 	 */
-	void sendTwoParts(const std::string &data1, const std::string &data2) const;
+	void send(const std::string &data1, const std::string &data2) const;
 
 	/**
 	 * Sends the end of the stream.

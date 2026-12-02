@@ -222,8 +222,8 @@ void Publisher::send(const std::string& data) const {
 	m_impl->send(data);
 }
 
-void Publisher::sendTwoParts(const std::string& data1, const std::string& data2) const {
-	m_impl->sendTwoParts(data1, data2);
+void Publisher::send(const std::string& data1, const std::string& data2) const {
+	m_impl->send(data1, data2);
 }
 
 void Publisher::sendEnd() const {
@@ -237,7 +237,7 @@ void Publisher::publish(const std::string& data) {
 
 void Publisher::publish(const std::string& data1, const std::string& data2) {
 	std::unique_lock<std::mutex> lock(m_mutex);
-	m_impl->sendTwoParts(data1, data2);
+	m_impl->send(data1, data2);
 }
 
 void Publisher::publishEnd() {

@@ -3,6 +3,7 @@
 
 * Implementation of the multiple servers behind the same proxy.
 * Option USE_PROXY is no longer used in Server class.
+* Renamed sendTwoParts() methods into send().
 
 3.2.1
 -----

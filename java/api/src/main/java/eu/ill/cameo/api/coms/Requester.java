@@ -285,12 +285,12 @@ public class Requester extends PingableObject implements ITimeoutable, ICancelab
 	 * @param request2 The seconds part of the request.
 	 * If the requester timed out in the last request, then it is reinitialized and can time out during the synchronization.
 	 */
-	public void sendTwoParts(byte[] request1, byte[] request2) {
-		impl.sendTwoParts(request1, request2);
+	public void send(byte[] request1, byte[] request2) {
+		impl.send(request1, request2);
 	}
 	
 	/**
-	 * Starts a request. Should only be used with send() or sendTwoParts() and multiple receive().
+	 * Starts a request. Should only be used with send() or send() and multiple receive().
 	 * A call to endRequest() must be done after the multiple receive().
 	 */
 	public void startRequest() {
@@ -298,7 +298,7 @@ public class Requester extends PingableObject implements ITimeoutable, ICancelab
 	}
 
 	/**
-	 * Ends a request with one send() or sendTwoParts() and multiple receive().
+	 * Ends a request with one send() or send() and multiple receive().
 	 * Must be called after startRequest().
 	 */
 	public void endRequest() {
@@ -368,7 +368,7 @@ public class Requester extends PingableObject implements ITimeoutable, ICancelab
 		
 		lock.lock();
 		try {
-			impl.sendTwoParts(requestPart1, requestPart2);
+			impl.send(requestPart1, requestPart2);
 			return impl.receive();
 		}
 		finally {

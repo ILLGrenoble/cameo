@@ -233,7 +233,7 @@ public class RequesterZmq implements RequesterImpl {
 		send(Messages.serialize(request));
 	}
 	
-	public void sendTwoParts(byte[] requestData1, byte[] requestData2) {
+	public void send(byte[] requestData1, byte[] requestData2) {
 		
 		JSONObject jsonRequest = new JSONObject();
 		jsonRequest.put(Messages.TYPE, Messages.REQUEST);

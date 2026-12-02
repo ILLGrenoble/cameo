@@ -256,7 +256,7 @@ void RequesterZmq::send(const std::string& requestData) {
 	sendRequest(jsonRequest.dump(), requestData);
 }
 
-void RequesterZmq::sendTwoParts(const std::string& requestData1, const std::string& requestData2) {
+void RequesterZmq::send(const std::string& requestData1, const std::string& requestData2) {
 
 	json::StringObject jsonRequest;
 	jsonRequest.pushKey(message::TYPE);

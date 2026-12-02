@@ -88,7 +88,7 @@ void PublisherZmq::send(const std::string& data) {
 	m_publisher->send(dataPart, zmq::send_flags::none);
 }
 
-void PublisherZmq::sendTwoParts(const std::string& data1, const std::string& data2) {
+void PublisherZmq::send(const std::string& data1, const std::string& data2) {
 
 	// Send a STREAM message by the publisher socket.
 	zmq::message_t identityPart {m_publisherIdentity.c_str(), m_publisherIdentity.length()};

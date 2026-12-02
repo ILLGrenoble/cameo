@@ -24,8 +24,8 @@ public class SyncPublisherZmq extends PublisherZmq {
 		super.send(data);
 	}
 	
-	public synchronized void sendTwoParts(byte[] data1, byte[] data2) {
-		super.sendTwoParts(data1, data2);
+	public synchronized void send(byte[] data1, byte[] data2) {
+		super.send(data1, data2);
 	}
 	
 	public synchronized void sendEnd() {
