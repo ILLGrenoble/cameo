@@ -23,10 +23,24 @@ using namespace cameo::coms;
 
 #include <iostream>
 
+std::string toString(nb::handle data) {
+
+	if (nb::isinstance<nb::str>(data)) {
+		return nb::cast<std::string>(data);
+	}
+	else if (nb::isinstance<nb::bytes>(data)) {
+		nb::bytes b = nb::cast<nb::bytes>(data);
+		return std::string(b.c_str(), b.size());
+	}
+	else {
+		throw nb::type_error("Expected str or bytes");
+	}
+}
+
 NB_MODULE(cameopy, m) {
 
 	m.doc() = "Python binding of Cameo C++ API"; // optional module docstring
-	m.def("toString", &toString, "Function converting numerical state to its string representation");
+	m.def("toString", &cameo::toString, "Function converting numerical state to its string representation");
 
 	auto sm = m.def_submodule("state", "State module");
 
@@ -259,59 +273,17 @@ NB_MODULE(cameopy, m) {
 		.def("cancel", &Publisher::cancel, nb::call_guard<nb::gil_scoped_release>())
 		.def("isCanceled", &Publisher::isCanceled)
 		.def("send", [](Publisher& publisher, nb::handle data) {
-									if (nb::isinstance<nb::str>(data)) {
-										publisher.send(nb::cast<std::string>(data));
-									}
-									else if (nb::isinstance<nb::bytes>(data)) {
-
-										nb::bytes b = nb::cast<nb::bytes>(data);
-										publisher.send(std::string(b.c_str(), b.size()));
-									}
-									else {
-										throw nb::type_error("Expected str or bytes");
-									}
+									publisher.send(toString(data));
 								}, "message"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("send", [](Publisher& publisher, nb::handle data1, nb::handle data2) {
-									if (nb::isinstance<nb::str>(data1) and nb::isinstance<nb::str>(data2)) {
-										publisher.send(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
-									}
-									else if (nb::isinstance<nb::bytes>(data1) and nb::isinstance<nb::bytes>(data2)) {
-
-										nb::bytes b1 = nb::cast<nb::bytes>(data1);
-										nb::bytes b2 = nb::cast<nb::bytes>(data2);
-										publisher.send(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
-									}
-									else {
-										throw nb::type_error("Expected str or bytes");
-									}
+									publisher.send(toString(data1), toString(data2));
 								}, "messagePart1"_a, "messagePart2"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("sendEnd", &Publisher::sendEnd, nb::call_guard<nb::gil_scoped_release>())
 		.def("publish", [](Publisher& publisher, nb::handle data) {
-									if (nb::isinstance<nb::str>(data)) {
-										publisher.publish(nb::cast<std::string>(data));
-									}
-									else if (nb::isinstance<nb::bytes>(data)) {
-
-										nb::bytes b1 = nb::cast<nb::bytes>(data);
-										publisher.publish(std::string(b1.c_str(), b1.size()));
-									}
-									else {
-										throw nb::type_error("Expected str or bytes");
-									}
+									publisher.send(toString(data));
 								}, "message"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("publish", [](Publisher& publisher, nb::handle data1, nb::handle data2) {
-									if (nb::isinstance<nb::str>(data1) and nb::isinstance<nb::str>(data2)) {
-										publisher.publish(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
-									}
-									else if (nb::isinstance<nb::bytes>(data1) and nb::isinstance<nb::bytes>(data2)) {
-
-										nb::bytes b1 = nb::cast<nb::bytes>(data1);
-										nb::bytes b2 = nb::cast<nb::bytes>(data2);
-										publisher.publish(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
-									}
-									else {
-										throw nb::type_error("Expected str or bytes");
-									}
+									publisher.send(toString(data1), toString(data2));
 								}, "messagePart1"_a, "messagePart2"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("publishEnd", &Publisher::publishEnd, nb::call_guard<nb::gil_scoped_release>())
 		.def("hasEnded", &Publisher::hasEnded)
@@ -391,31 +363,10 @@ NB_MODULE(cameopy, m) {
 		.def("getAppId", &Requester::getAppId)
 		.def("getAppEndpoint", &Requester::getAppEndpoint)
 		.def("send", [](Requester& requester, nb::handle data) {
-									if (nb::isinstance<nb::str>(data)) {
-										requester.send(nb::cast<std::string>(data));
-									}
-									else if (nb::isinstance<nb::bytes>(data)) {
-
-										nb::bytes b = nb::cast<nb::bytes>(data);
-										requester.send(std::string(b.c_str(), b.size()));
-									}
-									else {
-										throw nb::type_error("Expected str or bytes");
-									}
+									requester.send(toString(data));
 								}, "message"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("send", [](Requester& requester, nb::handle data1, nb::handle data2) {
-									if (nb::isinstance<nb::str>(data1) and nb::isinstance<nb::str>(data2)) {
-										requester.send(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
-									}
-									else if (nb::isinstance<nb::bytes>(data1) and nb::isinstance<nb::bytes>(data2)) {
-
-										nb::bytes b1 = nb::cast<nb::bytes>(data1);
-										nb::bytes b2 = nb::cast<nb::bytes>(data2);
-										requester.send(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
-									}
-									else {
-										throw nb::type_error("Expected str or bytes");
-									}
+									requester.send(toString(data1), toString(data2));
 								}, "messagePart1"_a, "messagePart2"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("receive", [](Requester* requester) {
 
@@ -442,19 +393,7 @@ NB_MODULE(cameopy, m) {
 			// Release the GIL for the blocking call.
 			nb::gil_scoped_release release;
 
-			std::optional<std::string> result;
-
-			if (nb::isinstance<nb::str>(data)) {
-				result = requester->request(nb::cast<std::string>(data));
-			}
-			else if (nb::isinstance<nb::bytes>(data)) {
-
-				nb::bytes b = nb::cast<nb::bytes>(data);
-				result = requester->request(std::string(b.c_str(), b.size()));
-			}
-			else {
-				throw nb::type_error("Expected str or bytes");
-			}
+			std::optional<std::string> result = requester->request(toString(data));
 
 			// Acquire the GIL for security.
 			nb::gil_scoped_acquire acquire;
@@ -471,20 +410,7 @@ NB_MODULE(cameopy, m) {
 			// Release the GIL for the blocking call.
 			nb::gil_scoped_release release;
 
-			std::optional<std::string> result;
-
-			if (nb::isinstance<nb::str>(data1) and nb::isinstance<nb::str>(data2)) {
-				result = requester->request(nb::cast<std::string>(data1), nb::cast<std::string>(data2));
-			}
-			else if (nb::isinstance<nb::bytes>(data1) and nb::isinstance<nb::bytes>(data2)) {
-
-				nb::bytes b1 = nb::cast<nb::bytes>(data1);
-				nb::bytes b2 = nb::cast<nb::bytes>(data2);
-				result = requester->request(std::string(b1.c_str(), b1.size()), std::string(b2.c_str(), b2.size()));
-			}
-			else {
-				throw nb::type_error("Expected str or bytes");
-			}
+			std::optional<std::string> result = requester->request(toString(data1), toString(data2));
 
 			// Acquire the GIL for security.
 			nb::gil_scoped_acquire acquire;
@@ -526,17 +452,7 @@ NB_MODULE(cameopy, m) {
 				return nb::bytes(result.c_str(), result.size());
 			 })
 		.def("reply", [](basic::Request& request, nb::handle data) {
-							if (nb::isinstance<nb::str>(data)) {
-								request.reply(nb::cast<std::string>(data));
-							}
-							else if (nb::isinstance<nb::bytes>(data)) {
-
-								nb::bytes b = nb::cast<nb::bytes>(data);
-								request.reply(std::string(b.c_str(), b.size()));
-							}
-							else {
-								throw nb::type_error("Expected str or bytes");
-							}
+							request.reply(toString(data));
 						}, "response"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("connectToRequester", &basic::Request::connectToRequester, "options"_a = 0, "timeout"_a = 0, nb::call_guard<nb::gil_scoped_release>())
 		.def("__str__", &basic::Request::toString, nb::call_guard<nb::gil_scoped_release>());
@@ -574,17 +490,7 @@ NB_MODULE(cameopy, m) {
 				return nb::bytes(result.c_str(), result.size());
 			})
 		.def("reply", [](basic::Request& request, nb::handle data) {
-							if (nb::isinstance<nb::str>(data)) {
-								request.reply(nb::cast<std::string>(data));
-							}
-							else if (nb::isinstance<nb::bytes>(data)) {
-
-								nb::bytes b = nb::cast<nb::bytes>(data);
-								request.reply(std::string(b.c_str(), b.size()));
-							}
-							else {
-								throw nb::type_error("Expected str or bytes");
-							}
+							request.reply(toString(data));
 						}, "response"_a, nb::call_guard<nb::gil_scoped_release>())
 		.def("connectToRequester", &multi::Request::connectToRequester,	"options"_a = 0, "timeout"_a = 0, nb::call_guard<nb::gil_scoped_release>())
 		.def("__str__", &multi::Request::toString, nb::call_guard<nb::gil_scoped_release>());
