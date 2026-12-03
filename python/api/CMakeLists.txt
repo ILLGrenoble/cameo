@@ -48,7 +48,7 @@ find_package(nanobind CONFIG REQUIRED)
 nanobind_add_module(cameopy src/Application.cpp)
 
 if(NOT BUILD_SHARED_LIBS)
-  target_compile_definitions(cameopy PUBLIC CAMEO_STATIC)
+  target_compile_definitions(cameopy PRIVATE CAMEO_STATIC)
 endif()
 
 target_link_libraries(cameopy PRIVATE Cameo::cameo-api-cpp)
