@@ -13,6 +13,10 @@ if (NOT DEFINED CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD_REQUIRED True)
 endif()
 
+# For windows to help to export the symbols in dll.
+if(NOT BUILD_SHARED_LIBS)
+  add_compile_definitions(CAMEO_STATIC)
+endif()
 
 #------------------------------------------------------------
 # Programs
