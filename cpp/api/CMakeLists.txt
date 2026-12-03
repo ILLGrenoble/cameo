@@ -62,59 +62,107 @@ endif()
 
 
 #------------------------------------------------------------
-# Libraries
+# Library
 #------------------------------------------------------------
 
 file(GLOB_RECURSE CAMEO_SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 configure_file(include/cameo.h.in ${INSTALL_INCLUDEDIR}/cameo.h )
 
-add_library(${LIBNAME}-obj OBJECT ${CAMEO_SOURCE_FILES})
-target_link_libraries(${LIBNAME}-obj PUBLIC Threads::Threads) # for some reason this is not propagated to ${LIBNAME}
-target_link_libraries(${LIBNAME}-obj PRIVATE libzmq) # libzmq-static is not a portable interface (not well defined)
 
-target_include_directories(${LIBNAME}-obj
-  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/ # all the private headers
-  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>  # here's the version
-  PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-  )
-target_include_directories(${LIBNAME}-obj
-  SYSTEM PRIVATE ${cppzmq_INCLUDE_DIR}
-  SYSTEM PRIVATE ${RapidJSON_INCLUDE_DIRS}/
+
+
+#add_library(${LIBNAME}-obj OBJECT ${CAMEO_SOURCE_FILES})
+#target_link_libraries(${LIBNAME}-obj PUBLIC Threads::Threads) # for some reason this is not propagated to ${LIBNAME}
+#target_link_libraries(${LIBNAME}-obj PRIVATE libzmq) # libzmq-static is not a portable interface (not well defined)
+#
+#target_include_directories(${LIBNAME}-obj
+#  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/ # all the private headers
+#  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+#  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>  # here's the version
+#  PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+#  )
+#target_include_directories(${LIBNAME}-obj
+#  SYSTEM PRIVATE ${cppzmq_INCLUDE_DIR}
+#  SYSTEM PRIVATE ${RapidJSON_INCLUDE_DIRS}/
+#)
+#target_compile_features(${LIBNAME}-obj PUBLIC cxx_std_17)
+#
+#set_target_properties(${LIBNAME}-obj PROPERTIES
+#  COMPILE_DEFINITIONS "DLL_EXPORT"
+#  SOVERSION ${PROJECT_VERSION_MAJOR}
+#  VERSION ${PROJECT_VERSION}
+#  POSITION_INDEPENDENT_CODE 1 # this is needed for static compilation for cameo-api-python
+#  )
+#
+#add_library(${LIBNAME} $<TARGET_OBJECTS:${LIBNAME}-obj>)
+#
+#add_library(${NAMESPACE}::${LIBNAME} ALIAS ${LIBNAME})
+#add_library(${NAMESPACE}::${LIBNAME}-obj ALIAS ${LIBNAME}-obj)
+#
+#target_include_directories(${LIBNAME}
+#  SYSTEM PRIVATE ${RapidJSON_INCLUDE_DIRS}/
+#  )
+#
+#get_target_property(obj_INTERFACE_LINK_LIBRARIES ${LIBNAME}-obj INTERFACE_LINK_LIBRARIES)
+#get_target_property(obj_INTERFACE_COMPILE_FEATURES ${LIBNAME}-obj INTERFACE_COMPILE_FEATURES)
+#get_target_property(obj_INTERFACE_INCLUDE_DIRECTORIES ${LIBNAME}-obj INTERFACE_INCLUDE_DIRECTORIES)
+#
+## Inherit link libraries from obj
+#target_link_libraries(${LIBNAME} PUBLIC "${obj_INTERFACE_LINK_LIBRARIES}")
+#
+#set_target_properties(${LIBNAME} PROPERTIES
+#  COMPILE_DEFINITIONS "DLL_EXPORT"
+#  SOVERSION ${PROJECT_VERSION_MAJOR}
+#  VERSION ${PROJECT_VERSION}
+#  POSITION_INDEPENDENT_CODE 1 # this is needed for static compilation for cameo-api-python
+#  INTERFACE_COMPILE_FEATURES ${obj_INTERFACE_COMPILE_FEATURES}
+#  INTERFACE_INCLUDE_DIRECTORIES "${obj_INTERFACE_INCLUDE_DIRECTORIES}"
+#  )
+
+
+
+#configure_file(
+#  "${CMAKE_CURRENT_SOURCE_DIR}/include/cameo.h.in"
+#  "${CMAKE_CURRENT_BINARY_DIR}/include/cameo.h"
+#  @ONLY
+#)
+
+add_library(${LIBNAME}
+  # list .cpp files explicitly here
+  ${CAMEO_SOURCE_FILES}
 )
-target_compile_features(${LIBNAME}-obj PUBLIC cxx_std_17)
-
-set_target_properties(${LIBNAME}-obj PROPERTIES
-  COMPILE_DEFINITIONS "DLL_EXPORT"
-  SOVERSION ${PROJECT_VERSION_MAJOR}
-  VERSION ${PROJECT_VERSION}
-  POSITION_INDEPENDENT_CODE 1 # this is needed for static compilation for cameo-api-python
-  )
-
-add_library(${LIBNAME} $<TARGET_OBJECTS:${LIBNAME}-obj>)
-
 add_library(${NAMESPACE}::${LIBNAME} ALIAS ${LIBNAME})
-add_library(${NAMESPACE}::${LIBNAME}-obj ALIAS ${LIBNAME}-obj)
+
+target_link_libraries(${LIBNAME}
+  PUBLIC Threads::Threads
+  PRIVATE libzmq
+)
 
 target_include_directories(${LIBNAME}
-  SYSTEM PRIVATE ${RapidJSON_INCLUDE_DIRS}/
-  )
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src"
+  PUBLIC
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>"
+    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
+)
+target_include_directories(${LIBNAME} SYSTEM PRIVATE
+  "${cppzmq_INCLUDE_DIR}"
+  "${RapidJSON_INCLUDE_DIRS}"
+)
 
-get_target_property(obj_INTERFACE_LINK_LIBRARIES ${LIBNAME}-obj INTERFACE_LINK_LIBRARIES)
-get_target_property(obj_INTERFACE_COMPILE_FEATURES ${LIBNAME}-obj INTERFACE_COMPILE_FEATURES)
-get_target_property(obj_INTERFACE_INCLUDE_DIRECTORIES ${LIBNAME}-obj INTERFACE_INCLUDE_DIRECTORIES)
+target_compile_features(${LIBNAME} PUBLIC cxx_std_17)
 
-# Inherit link libraries from obj
-target_link_libraries(${LIBNAME} PUBLIC "${obj_INTERFACE_LINK_LIBRARIES}")
+# Define DLL_EXPORT only when building a shared library on Windows
+target_compile_definitions(${LIBNAME}
+  PRIVATE $<$<AND:$<BOOL:${WIN32}>,$<STREQUAL:$<TARGET_PROPERTY:${LIBNAME},TYPE>,SHARED_LIBRARY>>:DLL_EXPORT>
+)
 
 set_target_properties(${LIBNAME} PROPERTIES
-  COMPILE_DEFINITIONS "DLL_EXPORT"
-  SOVERSION ${PROJECT_VERSION_MAJOR}
-  VERSION ${PROJECT_VERSION}
-  POSITION_INDEPENDENT_CODE 1 # this is needed for static compilation for cameo-api-python
-  INTERFACE_COMPILE_FEATURES ${obj_INTERFACE_COMPILE_FEATURES}
-  INTERFACE_INCLUDE_DIRECTORIES "${obj_INTERFACE_INCLUDE_DIRECTORIES}"
-  )
+  SOVERSION "${PROJECT_VERSION_MAJOR}"
+  VERSION "${PROJECT_VERSION}"
+  POSITION_INDEPENDENT_CODE ON
+)
+
 
 #------------------------------------------------------------
 
