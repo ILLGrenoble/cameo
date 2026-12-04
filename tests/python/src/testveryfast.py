@@ -15,9 +15,13 @@ server = cameopy.Server.create(endpoint)
 server.init()
 
 for i in range(numberOfTimes):    
-    app = server.start("veryfastpy")
-    state = app.waitFor()
-    print("Finished the application", app, "with state", cameopy.toString(state), "and code", app.getExitCode())
+    server.start("veryfastpy")
+
+apps = server.connectAll("veryfastpy")
+print(len(apps), "remaining apps")
+
+for app in apps:
+    app.waitFor()
 
 server.terminate()
 this.terminate()
