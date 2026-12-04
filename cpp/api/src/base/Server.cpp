@@ -329,11 +329,6 @@ AppArray Server::connectAll(const std::string& name, int options) {
 	json::Value::Array array {applicationInfo.GetArray()};
 	size_t size {array.Size()};
 
-	// Allocate the array.
-	instances.reserve(size);
-
-	int aliveInstancesCount {0};
-
 	for (size_t i = 0; i < size; ++i) {
 		json::Value::Object info {array[i].GetObject()};
 
@@ -348,7 +343,6 @@ AppArray Server::connectAll(const std::string& name, int options) {
 
 		// test if the application is still alive otherwise we could have missed a status message
 		if (isAlive(applicationId)) {
-			aliveInstancesCount++;
 
 			instance->setId(applicationId);
 			instance->setInitialState(info[message::ApplicationInfo::APPLICATION_STATE].GetInt());
@@ -363,18 +357,7 @@ AppArray Server::connectAll(const std::string& name, int options) {
 		}
 	}
 
-	// Copy the alive instances.
-	AppArray aliveInstances;
-	aliveInstances.reserve(aliveInstancesCount);
-
-	for (size_t i = 0; i < size; ++i) {
-
-		if (instances[i]) {
-			aliveInstances.push_back(std::move(instances[i]));
-		}
-	}
-
-	return aliveInstances;
+	return instances;
 }
 
 std::unique_ptr<App> Server::connect(const std::string& name, int options) {
