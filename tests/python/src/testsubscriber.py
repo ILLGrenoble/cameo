@@ -27,10 +27,12 @@ print("Subscriber application is", applicationName)
 
 for i in range(numberOfTimes):
     
+    apps = []
+
     for j in range(5):    
         # Set the name of this application in args
         args = [this.getName()]
-        app = server.start(applicationName, args)
+        apps.append(server.start(applicationName, args))
     
         print("Started application", applicationName)
         
@@ -52,11 +54,9 @@ for i in range(numberOfTimes):
         
     publisher.sendEnd()
     
-    apps = server.connectAll(applicationName, 0)
-    
-    for app in apps:
-        app.waitFor()
-        print("Finished the application", app)
+    for j in range(5):
+        apps[j].waitFor()
+        print("Finished application", apps[j])
         
     publisher.terminate()
         
