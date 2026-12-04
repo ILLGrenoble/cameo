@@ -50,6 +50,8 @@ int main(int argc, char *argv[]) {
 		// Loop the number of times.
 		for (int i = 0; i < numberOfTimes; ++i) {
 
+			AppArray apps;
+
 			// Create 5 subscribers.
 			for (int j = 0; j < 5; ++j) {
 
@@ -58,7 +60,7 @@ int main(int argc, char *argv[]) {
 				applicationArgs.push_back(This::getName());
 
 				// Start the application.
-				unique_ptr<App> subscriberApplication = server->start(applicationName, applicationArgs);
+				apps.push_back(server->start(applicationName, applicationArgs));
 			}
 
 			// Sleep for 1s to let the subscribers wait.
@@ -88,11 +90,8 @@ int main(int argc, char *argv[]) {
 			// The publisher must terminate so that the subscriber applications receive end of stream.
 			publisher->publishEnd();
 
-			// Wait for the end of the applications.
-			AppArray instances = server->connectAll(applicationName);
-
-			for (size_t i = 0; i < instances.size(); i++) {
-				instances[i]->waitFor();
+			for (size_t i = 0; i < apps.size(); i++) {
+				apps[i]->waitFor();
 			}
 		}
 	}
