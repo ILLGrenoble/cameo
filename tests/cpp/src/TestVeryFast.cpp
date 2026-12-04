@@ -43,11 +43,14 @@ int main(int argc, char *argv[]) {
 	for (int i = 0; i < numberOfTimes; ++i) {
 
 		// start the application.
-		unique_ptr<App> app = server->start("veryfastcpp", option::OUTPUTSTREAM);
+		server->start("veryfastcpp", option::OUTPUTSTREAM);
+	}
 
-		state::Value state = app->waitFor();
+	AppArray apps = server->connectAll("veryfastcpp");
+	cout << apps.size() << " remaining apps" << endl;
 
-		cout << "Finished the application " << *app << " with state " << toString(state) << " and code " << app->getExitCode() << endl;
+	for (int i = 0; i < apps.size(); i++) {
+		apps[i]->waitFor();
 	}
 
 	This::terminate();

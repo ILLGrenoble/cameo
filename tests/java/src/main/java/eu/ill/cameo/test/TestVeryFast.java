@@ -11,6 +11,7 @@
 package eu.ill.cameo.test;
 
 import java.util.Date;
+import java.util.List;
 
 import eu.ill.cameo.api.base.App;
 import eu.ill.cameo.api.base.Option;
@@ -49,13 +50,16 @@ public class TestVeryFast {
 			for (int i = 0; i < numberOfTimes; ++i) {
 			
 				// start the application.
-				App application = server.start("veryfastjava", Option.OUTPUTSTREAM);
-	
-				// the getString is blocking until the application finishes
-				application.waitFor();
-								
-				System.out.println("Finished application " + application + " with code " + application.getExitCode());
+				server.start("veryfastjava", Option.OUTPUTSTREAM);
 			}
+			
+			List<App> apps = server.connectAll("veryfastjava");
+			System.out.println(apps.size() + " remaining apps");
+			
+			for (App app : apps) {
+				app.waitFor();
+			}
+			
 		}
 		finally {
 			// do not forget to terminate the server and application

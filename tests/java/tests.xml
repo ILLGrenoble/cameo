@@ -412,7 +412,7 @@
 			<start executable="python" args="-u tests/python/src/testsimple.py"/>
 		</application>
 		
-		<application name="veryfastpy" starting_time="0" stopping_time="1" output_stream="yes" multiple="no" restart="no" log_directory="logs">
+		<application name="veryfastpy" starting_time="0" stopping_time="1" output_stream="yes" multiple="yes" restart="no" log_directory="logs">
 			<start executable="python" args="-u tests/python/src/veryfast.py"/>
 		</application>
 		
