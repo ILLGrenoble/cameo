@@ -24,10 +24,11 @@ add_zeromq_library()
 
 # Find cameo-api-cpp is required for the package generation but not for the global build. 
 find_package(cameo-api-cpp 4.0.0 CONFIG)
-find_package(Python COMPONENTS Interpreter Development)
+find_package(Python COMPONENTS Interpreter Development.Module Development.SABIModule)
 find_package(nanobind CONFIG REQUIRED)
 
-nanobind_add_module(cameopy src/Application.cpp)
+nanobind_add_module(cameopy STABLE_ABI src/Application.cpp)
+
 
 if(NOT BUILD_SHARED_LIBS)
   target_compile_definitions(cameopy PRIVATE CAMEO_STATIC)
