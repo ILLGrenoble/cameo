@@ -95,7 +95,7 @@ cmo list
 If you changed the port then you must specify it:
 
 ```
-cmo -p 11000 list
+cmo -e 11000 list
 ```
 
 Or you can set the *CAMEO_SERVER* environment variable to *tcp://localhost:11000*.

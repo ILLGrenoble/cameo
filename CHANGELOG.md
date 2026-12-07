@@ -5,6 +5,7 @@
 * Option USE_PROXY is no longer used in Server classes.
 * Migrated from pybind11 to nanobind for the Python bindings.
 * Removed nb::call_guard<nb::gil_scoped_release>() in Python functions that return a nb::bytes object.
+* Simplified console endpoint definition: --proxy-port (-p) is removed and the proxy port is integrated in the "extended" endpoint: *tcp://hostname:port:pport*.
 
 3.2.1
 -----

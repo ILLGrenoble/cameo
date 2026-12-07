@@ -1,2 +1,2 @@
-# cameo-console-jzmq
+# cameo-console
 

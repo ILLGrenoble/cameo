@@ -28,10 +28,11 @@ import eu.ill.cameo.api.base.Server;
 import eu.ill.cameo.api.base.StartException;
 import eu.ill.cameo.api.base.State;
 import eu.ill.cameo.api.base.UnexpectedException;
+import eu.ill.cameo.common.strings.EndpointWithProxy;
 
 public class Console {
 
-	private String endpoint;
+	private EndpointWithProxy endpoint;
 	private Server server;
 	
 	private int currentIndex = 0;
@@ -55,9 +56,6 @@ public class Console {
 	
 	private static String ENDPOINT_OPTION = "--endpoint";
 	private static String SHORT_ENDPOINT_OPTION = "-e";
-	
-	private static String PORT_OPTION = "--port";
-	private static String SHORT_PORT_OPTION = "-p";
 	
 	private static String MUTE_OPTION = "--mute";
 	private static String SHORT_MUTE_OPTION = "-m";
@@ -108,7 +106,7 @@ public class Console {
 		if (ENDPOINT_OPTION.equals(args[currentIndex]) || SHORT_ENDPOINT_OPTION.equals(args[currentIndex])) {
 			if (args.length > currentIndex + 1) {
 				currentIndex += 1;
-				endpoint = args[currentIndex];
+				endpoint = EndpointParser.parse(args[currentIndex]);
 				currentIndex += 1;
 			}
 			else {
@@ -116,41 +114,16 @@ public class Console {
 				System.exit(1);
 			}
 		}
-		else if (PORT_OPTION.equals(args[currentIndex]) || SHORT_PORT_OPTION.equals(args[currentIndex])) {
-			if (args.length > currentIndex + 1) {
-				currentIndex += 1;
-				endpoint = "tcp://localhost:" + args[currentIndex];
-				currentIndex += 1;
-			}
-			else {
-				System.out.println("Port is missing.");
-				System.exit(1);
-			}
-		}
 		else {
 			// Check environment.
 			Map<String, String> environment = System.getenv();
 			if (environment.containsKey(CAMEO_SERVER)) {
-				endpoint = environment.get(CAMEO_SERVER);
+				endpoint = EndpointWithProxy.parse(environment.get(CAMEO_SERVER));
 			}
 			else {
 				// Default endpoint.
-				endpoint = "tcp://localhost:7000";
+				endpoint = new EndpointWithProxy("localhost", 7000, 0);
 			}
-		}
-		
-		// Add the tcp:// prefix if necessary.
-		if (!endpoint.contains("://")) {
-			endpoint = "tcp://" + endpoint;
-		}
-		
-		// Find the port and add default 7000 port if not present.
-		int tcpSeparator = endpoint.indexOf(':');
-		int portSeparator = endpoint.lastIndexOf(':');
-		
-		if (tcpSeparator == portSeparator) {
-			// No port is defined.
-			endpoint += ":7000";
 		}
 	}
 	
@@ -785,14 +758,13 @@ public class Console {
 		System.out.println("Usage: cmo <server options> [command] <command options>");
 		
 		System.out.println("[server options]");
-		System.out.println("  -e, --endpoint [endpoint]    Define the server endpoint. Full endpoint is tcp://hostname:port. ");
+		System.out.println("  -e, --endpoint [endpoint]    Define the server endpoint. Full endpoint is tcp://hostname:port.");
 		System.out.println("                               Short endpoints hostname:port or tcp://hostname or hostname are valid.");
-		System.out.println("                               If endpoint is hostname then the port is 7000.");
 		System.out.println("                               If not specified, the CAMEO_SERVER environment variable is used.");
 		System.out.println("                               If the CAMEO_SERVER environment variable is not defined, the default value is tcp://localhost:7000.");
 		System.out.println("                               To define the server endpoint through a cameo proxy with port pport, use the full endpoint with proxy tcp://hostname:port:pport.");
-		System.out.println("  -p, --port [port]            Define the server endpoint port.");
-		System.out.println("                               If specified, the endpoint is tcp://localhost:port.");
+		System.out.println("                               Compact endpoints can be used: if port is not specified, 7000 is used.");
+		System.out.println("                               For instance 7163 means tcp://localhost:7163, 7163:10000 means tcp://localhost:7163:10000, gamma:7163 means tcp://gamma:7163, gamma::10000 means tcp://gamma:7000:10000");
 		System.out.println("  -a, --app [name]             Define the application name.");
 		System.out.println("");
 		

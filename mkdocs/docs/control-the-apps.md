@@ -160,12 +160,12 @@ cmo list
 By default, the CAMEO server is the local on the 7000 port but it can be configured.
 If a CAMEO server is running on the port 8000:
 ```
-cmo -p 8000 list
+cmo -e 8000 list
 ```
 
 If a CAMEO server is running on *B*:
 ```
-cmo -e tcp://B:7000 list
+cmo -e B:7000 list
 ```
 
 To start *App2* from localhost:

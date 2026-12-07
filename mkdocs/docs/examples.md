@@ -37,11 +37,11 @@ The requester/responder in Java can be tested.
 
 Start the responder app in a new shell:  
 ```
-cmo -p 11000 exec responder-java
+cmo -e 11000 exec responder-java
 ```
 Execute the requester app in a new shell:  
 ```
-cmo -p 11000 exec requester-java tcp://localhost:11000 java "a message" 10
+cmo -e 11000 exec requester-java tcp://localhost:11000 java "a message" 10
 ```
 The requester app is sending 10 requests to the responder, receives the responses and then stops. Notice that the responder app also stops. Indeed the requester app stops itself the responder app.
 
@@ -60,11 +60,11 @@ Code is available:
 The requester/responder in C++ can be tested in the same way by replacing *java* with *cpp*.
 Start the responder in a shell:  
 ```
-cmo -p 11000 exec responder-cpp
+cmo -e 11000 exec responder-cpp
 ```
 Execute the requester app in a new shell:  
 ```
-cmo -p 11000 exec requester-cpp tcp://localhost:11000 cpp "a message" 10
+cmo -e 11000 exec requester-cpp tcp://localhost:11000 cpp "a message" 10
 ```
 Same comments as for Java.
 
@@ -79,11 +79,11 @@ Code is available:
 The requester/responder in Python can be tested in the same way by replacing *cpp* with *python*.
 Start the responder in a shell:  
 ```
-cmo -p 11000 exec responder-python
+cmo -e 11000 exec responder-python
 ```
 Execute the requester app in a new shell:  
 ```
-cmo -p 11000 exec requester-python tcp://localhost:11000 python "a message" 10
+cmo -e 11000 exec requester-python tcp://localhost:11000 python "a message" 10
 ```
 Same comments as for Java.
 
@@ -96,7 +96,7 @@ Code is available:
 
 You can mix the languages e.g. *cpp* with *python*:
 ```
-cmo -p 11000 exec requester-python tcp://localhost:11000 cpp "a message" 10
+cmo -e 11000 exec requester-python tcp://localhost:11000 cpp "a message" 10
 ```
 
 ### Remote execution
@@ -104,7 +104,7 @@ cmo -p 11000 exec requester-python tcp://localhost:11000 cpp "a message" 10
 You can also execute the last example in three different computers:
 
 ```
-cmo -e tcp://computer-a:11000 exec requester-python tcp://computer-b:11000 cpp "a message" 10
+cmo -e computer-a:11000 exec requester-python tcp://computer-b:11000 cpp "a message" 10
 ```
 
 The console *cmo* application is executing *requester-python* on *computer-a* which interacts with *responder-cpp* executing on *computer-b*.
@@ -118,11 +118,11 @@ Here again, this example shows that by a single entry point (the console), the r
 The publisher/subscriber in Java can be tested.
 Start the publisher app in a new shell:  
 ```
-cmo -p 11000 exec publisher-java
+cmo -e 11000 exec publisher-java
 ```
 Execute the subscriber app in a new shell:  
 ```
-cmo -p 11000 exec subscriber-java tcp://localhost:11000 java
+cmo -e 11000 exec subscriber-java tcp://localhost:11000 java
 ```
 
 The publisher app is waiting for 1 subscriber before starting to send messages.
@@ -145,11 +145,11 @@ Code is available:
 The publisher/subscriber in C++ can be tested in the same way by replacing *java* with *cpp*.
 Start the publisher in a shell:  
 ```
-cmo -p 11000 exec publisher-cpp
+cmo -e 11000 exec publisher-cpp
 ```
 Execute the subscriber app in a new shell:  
 ```
-cmo -p 11000 exec subscriber-cpp tcp://localhost:11000 cpp
+cmo -e 11000 exec subscriber-cpp tcp://localhost:11000 cpp
 ```
 Same comments as for Java.
 
@@ -164,11 +164,11 @@ Code is available:
 The publisher/subscriber in Python can be tested in the same way by replacing *java* with *python*.
 Start the publisher in a shell:  
 ```
-cmo -p 11000 exec publisher-python
+cmo -e 11000 exec publisher-python
 ```
 Execute the subscriber app in a new shell:  
 ```
-cmo -p 11000 exec subscriber-python tcp://localhost:11000 python
+cmo -e 11000 exec subscriber-python tcp://localhost:11000 python
 ```
 Same comments as for Java.
 
@@ -182,7 +182,7 @@ Code is available:
 
 You can mix the langagues e.g. *cpp* with *python*:
 ```
-cmo -p 11000 exec subscriber-python tcp://localhost:11000 cpp
+cmo -e 11000 exec subscriber-python tcp://localhost:11000 cpp
 ```
 
 ### Remote execution
