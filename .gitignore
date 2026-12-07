@@ -13,3 +13,5 @@
 sif/
 releases/
 *.zip
+*.exe
+*.dll

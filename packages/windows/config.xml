@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<config port="7000"
+<config port="7000" proxy_ports="10000, 10001, 10002"
         polling_time="100" sleep_time="10"
         max_applications="100" 
         log_level="INFO" log_directory="logs">

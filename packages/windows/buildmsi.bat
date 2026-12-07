@@ -4,11 +4,17 @@
 rem Copy and rename the server and console jars
 echo "Copy the server and console jars"
 
-cd "%~dp0"\..\..\build\java\server-jeromq\installed\share\java\cameo
-for /r %%f in (*.jar) do copy %%f "%~dp0\cameo-server.jar"
+cd "%~dp0"\..\..\build\java\server\jeromq\installed\share\java\cameo
+for /r %%f in (*.jar) do copy /Y %%f "%~dp0\cameo-server.jar"
 
-cd "%~dp0"\..\..\build\java\console-jeromq\installed\share\java\cameo
-for /r %%f in (*.jar) do copy %%f "%~dp0\cameo-console.jar"
+cd "%~dp0"\..\..\build\java\console\jeromq\installed\share\java\cameo
+for /r %%f in (*.jar) do copy /Y %%f "%~dp0\cameo-console.jar"
+
+rem Copy the proxy programs
+cd "%~dp0"\..\..\build\cpp\proxy\Release
+copy /Y "cameo-pub-proxy.exe" "%~dp0\"
+copy /Y "cameo-rep-proxy.exe" "%~dp0\"
+copy /Y "*.dll" "%~dp0\"
 
 rem Go to base directory
 cd "%~dp0"
@@ -23,7 +29,7 @@ call mvn -B package
 cd target
 dir
 
-for /r %%f in (*full.jar) do copy %%f "%~dp0\cameo-file-transfer.jar"
+for /r %%f in (*full.jar) do copy /Y %%f "%~dp0\cameo-file-transfer.jar"
 
 rem Go to base directory
 cd "%~dp0"
@@ -34,4 +40,4 @@ echo List of installed extensions:
 wix extension list
 
 rem Build the msi
-wix build -ext WixToolset.UI.wixext/5.0.2 cameo.wxs
+wix build -ext WixToolset.UI.wixext/7.0.1 cameo.wxs

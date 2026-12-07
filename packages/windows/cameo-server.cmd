@@ -1,4 +1,4 @@
 @echo off
 @setlocal
 
-java -jar "%~dp0\cameo-server.jar" --log-console "%~dp0\config.xml"
+java -jar "%~dp0\cameo-server.jar" "%~dp0\config.xml" --log-console --proxy-path "%~dp0\"
