@@ -1,13 +1,16 @@
-package eu.ill.cameo.console;
+package eu.ill.cameo.common.strings;
 
 import eu.ill.cameo.common.BadFormatException;
-import eu.ill.cameo.common.strings.EndpointWithProxy;
 
-public class EndpointParser {
+public class CLIEndpointParser {
 
-	static final int DEFAULT_PORT = 7000;
+	private int defaultPort;
 	
-	static EndpointWithProxy parse(String string) {
+	public CLIEndpointParser(int defaultPort) {
+		this.defaultPort = defaultPort;
+	}
+	
+	public EndpointWithProxy parse(String string) {
 		
 		String astring = string;
 		if (string.startsWith("tcp://")) {
@@ -58,7 +61,7 @@ public class EndpointParser {
 				try {
 					int proxyPort = Integer.parseInt(tokens[2]);
 					
-					return new EndpointWithProxy(tokens[0], DEFAULT_PORT, proxyPort);
+					return new EndpointWithProxy(tokens[0], defaultPort, proxyPort);
 				}
 				catch (Exception e) {
 					throw new BadFormatException("Bad format for endpoint " + string);
@@ -76,6 +79,6 @@ public class EndpointParser {
 			}
 		}
 		
-		return new EndpointWithProxy(string, DEFAULT_PORT, 0);
+		return new EndpointWithProxy(string, defaultPort, 0);
 	}
 }

@@ -28,10 +28,12 @@ import eu.ill.cameo.api.base.Server;
 import eu.ill.cameo.api.base.StartException;
 import eu.ill.cameo.api.base.State;
 import eu.ill.cameo.api.base.UnexpectedException;
+import eu.ill.cameo.common.strings.CLIEndpointParser;
 import eu.ill.cameo.common.strings.EndpointWithProxy;
 
 public class Console {
 
+	private CLIEndpointParser endpointParser;
 	private EndpointWithProxy endpoint;
 	private Server server;
 	
@@ -106,7 +108,7 @@ public class Console {
 		if (ENDPOINT_OPTION.equals(args[currentIndex]) || SHORT_ENDPOINT_OPTION.equals(args[currentIndex])) {
 			if (args.length > currentIndex + 1) {
 				currentIndex += 1;
-				endpoint = EndpointParser.parse(args[currentIndex]);
+				endpoint = endpointParser.parse(args[currentIndex]);
 				currentIndex += 1;
 			}
 			else {
@@ -206,6 +208,8 @@ public class Console {
 		if (args.length == 0) {
 			return;
 		}
+		
+		endpointParser = new CLIEndpointParser(7000);
 		
 		defineEndpoint(args);
 		defineCommandName(args);
