@@ -218,8 +218,6 @@ public class Server {
 				
 				// Terminate the heartbeat.
 				manager.terminateHeartbeat();
-				
-				Log.logger().fine("Exited");
 			}
 		}));
 
