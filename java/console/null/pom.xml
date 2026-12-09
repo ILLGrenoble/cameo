@@ -15,6 +15,11 @@
 			<artifactId>cameo-api</artifactId>
 			<version>4.0.0</version>
 		</dependency>
+		<dependency>
+			<groupId>org.tomlj</groupId>
+			<artifactId>tomlj</artifactId>
+			<version>2.2.0</version>
+		</dependency>
 	</dependencies>
 	
 	<build>

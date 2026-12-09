@@ -7,34 +7,17 @@ import eu.ill.cameo.common.BadFormatException;
 
 public class CLIEndpointParser {
 
+	private String defaultHost;
 	private int defaultPort = 0;
 	private int defaultProxyPort = 0;
-	private static final String LOCALHOST = "localhost";
 	
 	public CLIEndpointParser() {
 	}
 	
-	public CLIEndpointParser(int defaultPort) {
-		this.defaultPort = defaultPort;
-	}
-	
-	public CLIEndpointParser(int defaultPort, int defaultProxyPort) {
+	public CLIEndpointParser(String defaultHost, int defaultPort, int defaultProxyPort) {
+		this.defaultHost = defaultHost;
 		this.defaultPort = defaultPort;
 		this.defaultProxyPort = defaultProxyPort;
-	}
-	
-	private int retrieveDefaultPort(String string) {
-		if (defaultPort == 0) {
-			throw new BadFormatException("Default port not defined for " + string);
-		}
-		return defaultPort;
-	}
-	
-	private int retrieveDefaultProxyPort(String string) {
-		if (defaultProxyPort == 0) {
-			throw new BadFormatException("Default proxy port not defined for " + string);
-		}
-		return defaultProxyPort;
 	}
 	
 	private List<String> split(String endpoint) {
@@ -80,12 +63,12 @@ public class CLIEndpointParser {
 			try {
 				int port = Integer.parseInt(tokens.get(0));
 				
-				return new EndpointWithProxy(LOCALHOST, port, 0);
+				return new EndpointWithProxy(defaultHost, port, 0);
 			}
 			catch (Exception e) {
 			}
 			
-			return new EndpointWithProxy(tokens.get(0), retrieveDefaultPort(string), 0);
+			return new EndpointWithProxy(tokens.get(0), defaultPort, 0);
 		}
 		
 		if (tokens.size() == 2) {
@@ -94,15 +77,15 @@ public class CLIEndpointParser {
 				int port = Integer.parseInt(tokens.get(0));
 				int proxyPort = Integer.parseInt(tokens.get(1));
 				
-				return new EndpointWithProxy(LOCALHOST, port, proxyPort);
+				return new EndpointWithProxy(defaultHost, port, proxyPort);
 			}
 			catch (Exception e) {
 			}
 			
-			String address = (tokens.get(0).isEmpty() ? LOCALHOST : tokens.get(0));
+			String address = (tokens.get(0).isEmpty() ? defaultHost : tokens.get(0));
 			int port;
 			if (tokens.get(1).isEmpty()) {
-				port = retrieveDefaultPort(string);
+				port = defaultPort;
 			}
 			else {
 				try {
@@ -116,10 +99,10 @@ public class CLIEndpointParser {
 		}
 		
 		if (tokens.size() == 3) {
-			String address = (tokens.get(0).isEmpty() ? LOCALHOST : tokens.get(0));
+			String address = (tokens.get(0).isEmpty() ? defaultHost : tokens.get(0));
 			int port;
 			if (tokens.get(1).isEmpty()) {
-				port = retrieveDefaultPort(string);
+				port = defaultPort;
 			}
 			else {
 				try {
@@ -131,7 +114,7 @@ public class CLIEndpointParser {
 			}
 			int proxyPort;
 			if (tokens.get(2).isEmpty()) {
-				proxyPort = retrieveDefaultProxyPort(string);
+				proxyPort = defaultProxyPort;
 			}
 			else {
 				try {

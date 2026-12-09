@@ -33,8 +33,14 @@ import eu.ill.cameo.common.strings.EndpointWithProxy;
 
 public class Console {
 
+	private String defaultHost;
+	private int defaultPort;
+	private int defaultProxyPort;
+	private int defaultTimeout;
+	
 	private CLIEndpointParser endpointParser;
 	private EndpointWithProxy endpoint;
+	private int timeout = 0;
 	private Server server;
 	
 	private int currentIndex = 0;
@@ -44,7 +50,7 @@ public class Console {
 	private String commandName = "help";
 	private int applicationId = -1;
 	private boolean useStopHandler = true;
-	
+		
 	// Command options.
 	private boolean start = false;
 	private boolean mute = false;
@@ -124,7 +130,7 @@ public class Console {
 			}
 			else {
 				// Default endpoint.
-				endpoint = new EndpointWithProxy("localhost", 7000, 0);
+				endpoint = new EndpointWithProxy(defaultHost, defaultPort, 0);
 			}
 		}
 	}
@@ -209,7 +215,15 @@ public class Console {
 			return;
 		}
 		
-		endpointParser = new CLIEndpointParser(7000);
+		ConfigParser configParser = new ConfigParser();
+		configParser.parse();
+		
+		defaultHost = configParser.getString("default", "host");
+		defaultPort = (int)configParser.getLong("default", "server_port");
+		defaultProxyPort = (int)configParser.getLong("default", "proxy_port");
+		defaultTimeout = (int)configParser.getLong("default", "timeout");
+		
+		endpointParser = new CLIEndpointParser(defaultHost, defaultPort, defaultProxyPort);
 		
 		defineEndpoint(args);
 		defineCommandName(args);
@@ -218,6 +232,9 @@ public class Console {
 		// Initialise the server if it is not a help command.
 		if (!commandName.equals("help")) {
 			server = Server.create(endpoint);
+			if (defaultTimeout > 0) {
+				server.setTimeout(defaultTimeout);
+			}
 			server.init();
 		}
 	}

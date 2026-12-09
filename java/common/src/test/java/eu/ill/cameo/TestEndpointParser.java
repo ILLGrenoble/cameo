@@ -18,10 +18,11 @@ public class TestEndpointParser {
 	@Test
 	public void testEndpoint() {
 		
+		String defaultHost = "localhost";
 		int defaultPort = 7001;
 		int defaultProxyPort = 10001;
 		
-		CLIEndpointParser endpointParser = new CLIEndpointParser(defaultPort, defaultProxyPort);
+		CLIEndpointParser endpointParser = new CLIEndpointParser(defaultHost, defaultPort, defaultProxyPort);
 		
 		EndpointWithProxy endpoint;
 				
@@ -29,16 +30,16 @@ public class TestEndpointParser {
 		check(endpoint, "gamma35", defaultPort, 0);
 				
 		endpoint = endpointParser.parse("11333");
-		check(endpoint, "localhost", 11333, 0);
+		check(endpoint, defaultHost, 11333, 0);
 				
 		endpoint = endpointParser.parse("11333:10000");
-		check(endpoint, "localhost", 11333, 10000);
+		check(endpoint, defaultHost, 11333, 10000);
 		
 		endpoint = endpointParser.parse(":7163");
-		check(endpoint, "localhost", 7163, 0);
+		check(endpoint, defaultHost, 7163, 0);
 		
 		endpoint = endpointParser.parse(":");
-		check(endpoint, "localhost", defaultPort, 0);
+		check(endpoint, defaultHost, defaultPort, 0);
 		
 		endpoint = endpointParser.parse("gamma35:7163");
 		check(endpoint, "gamma35", 7163, 0);
@@ -47,13 +48,13 @@ public class TestEndpointParser {
 		check(endpoint, "172.168.19.90", 7163, 0);
 		
 		endpoint = endpointParser.parse("::");
-		check(endpoint, "localhost", defaultPort, defaultProxyPort);
+		check(endpoint, defaultHost, defaultPort, defaultProxyPort);
 		
 		endpoint = endpointParser.parse("::10000");
-		check(endpoint, "localhost", defaultPort, 10000);
+		check(endpoint, defaultHost, defaultPort, 10000);
 		
 		endpoint = endpointParser.parse(":11333:10000");
-		check(endpoint, "localhost", 11333, 10000);
+		check(endpoint, defaultHost, 11333, 10000);
 		
 		endpoint = endpointParser.parse("gamma35:7163:10000");
 		check(endpoint, "gamma35", 7163, 10000);
@@ -65,7 +66,7 @@ public class TestEndpointParser {
 		check(endpoint, "gamma35", defaultPort, defaultProxyPort);
 		
 		endpoint = endpointParser.parse(":7163:");
-		check(endpoint, "localhost", 7163, defaultProxyPort);
+		check(endpoint, defaultHost, 7163, defaultProxyPort);
 		
 		endpoint = endpointParser.parse("tcp://gamma35:7163:10000");
 		check(endpoint, "gamma35", 7163, 10000);

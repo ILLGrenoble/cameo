@@ -11,4 +11,5 @@
 module eu.ill.cameo.console {
 	
 	requires eu.ill.cameo.api;
+	requires org.tomlj;
 }
