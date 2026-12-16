@@ -38,6 +38,7 @@ nav:
   - 'getting-started.md'
   - 'configure-a-server.md'
   - 'control-the-apps.md'
+  - 'use-the-console.md'
   - 'make-the-apps-communicate.md'
   - 'app-registration.md'
   - 'synchronization.md'

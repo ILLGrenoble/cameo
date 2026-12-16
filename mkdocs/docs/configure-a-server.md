@@ -130,6 +130,6 @@ The implementation of a CAMEO server is based on ZeroMQ and a sockets of differe
 * **Status**: This is the port from which are published the events of status of the different running applications.
 * **Stream**: Each application for which the attribute *stream* is set to *yes* publishes the standard error and output on a stream port.
 * **Coms**: We will see later that the provided coms also use some ports for their implementation.
-* **Proxy**: The ports used by the proxies. See section [Use the proxies with a firewall](use-the-proxies-with-a-firewall.md) for more details.
+* **Proxy**: The ports used by the proxies. See section [With a firewall](with-a-firewall.md) for more details.
 
 Except the base port and the proxy ports that are fixed meaning that they must be free before starting the CAMEO server, all the other ports are **dynamically assigned** i.e. they will surely assigned.

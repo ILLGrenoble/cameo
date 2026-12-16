@@ -779,13 +779,13 @@ public class Console {
 		System.out.println("Usage: cmo <server options> [command] <command options>");
 		
 		System.out.println("[server options]");
-		System.out.println("  -e, --endpoint [endpoint]    Define the server endpoint. Full endpoint is tcp://hostname:port.");
-		System.out.println("                               Short endpoints hostname:port or tcp://hostname or hostname are valid.");
-		System.out.println("                               If not specified, the CAMEO_SERVER environment variable is used.");
-		System.out.println("                               If the CAMEO_SERVER environment variable is not defined, the default value is tcp://localhost:7000.");
-		System.out.println("                               To define the server endpoint through a cameo proxy with port pport, use the full endpoint with proxy tcp://hostname:port:pport.");
-		System.out.println("                               Compact endpoints can be used: if port is not specified, 7000 is used.");
-		System.out.println("                               For instance 7163 means tcp://localhost:7163, 7163:10000 means tcp://localhost:7163:10000, gamma:7163 means tcp://gamma:7163, gamma::10000 means tcp://gamma:7000:10000");
+		System.out.println("  -e, --endpoint [endpoint]    Define the server endpoint. Full endpoint is tcp://host:server_port.");
+		System.out.println("                               Short endpoints host:server_port or tcp://host or host are valid.");
+		System.out.println("                               To define the server endpoint through a cameo proxy, use the full endpoint with proxy tcp://host:server_port:proxy_port.");
+		System.out.println("                               Compact endpoints can be defined which use default values.");
+		System.out.println("                               Default values for host, server_port and proxy_port are defined in the file $HOME/.cameo/console.toml.");
+		System.out.println("                               Default default values are localhost, 7000 and 10000.");
+		System.out.println("                               Endpoint 7163 means tcp://localhost:7163, 7163:10000 means tcp://localhost:7163:10000, gamma:7163 means tcp://gamma:7163, gamma::10000 means tcp://gamma:7000:10000.");
 		System.out.println("  -a, --app [name]             Define the application name.");
 		System.out.println("");
 		

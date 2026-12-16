@@ -37,20 +37,26 @@ If you were not using the proxies, the creation would have been in C++ for *App3
 ```cpp
 auto server = cameo::Server::create("tcp://A:7000");
 ```
-The port is the base port of the CAMEO server.
+The port 7000 is the base port and also an identifier of the CAMEO server.
 
-However the C++ creation of the CAMEO server with proxies:
+However the C++ creation of the CAMEO server with proxies uses an extended endpoint with the proxy port at the end:
 ```cpp
-auto server = cameo::Server::create("tcp://A:10000", cameo::option::USE_PROXY);
+auto server = cameo::Server::create("tcp://A:7000:10000");
 ```
 In Java:
 ```java
-Server server = Server.create("tcp://A:10000", Option.USE_PROXY);
+Server server = Server.create("tcp://A:7000:10000");
 ```
 
-The first argument of *Server::create()* is the responder proxy endpoint and the second argument is the integer telling that this is the proxy port.
-
 Once the server is created, the definition of a *Requester* or *Subscriber* is exactly the same as before.
+
+## Using the console
+
+The extended endpoint is used to contact a CAMEO server through the proxies:
+
+```
+cmo -e A:7000:10000 apps
+```
 
 ## Proxy path
 
@@ -68,7 +74,6 @@ It is possible to override the ports of the configuration by defining them in th
 cameo-server --proxy-ports "12000, 12001, 12002" config.xml
 ```
 
-
 ## Multiple servers
 
 If multiple servers are running on the same computer, give different proxy ports to the servers so that they are not shared.
@@ -79,12 +84,12 @@ Here is the list of functions or methods that can be parameterized with a proxy:
 
 **Class**        | **Function/Method**    
 -----------------|------------------------
-*Server*         | *create()*               
-*This*           | *connectToStarter()*               
-*basic::Request* | *connectToRequester()*               
-*multi::Request* | *connectToRequester()*               
+*Server*         | *create()* with extended endpoint               
+*This*           | *connectToStarter()* with USE_PROXY option               
+*basic::Request* | *connectToRequester()* with USE_PROXY option               
+*multi::Request* | *connectToRequester()* with USE_PROXY option               
 
-If the a server has been created with a proxy then the *App* objects that it returns will also use the proxy.
+If the server has been created with a proxy then the *App* objects that it returns will also use the proxy.
 
 Notice that it is possible that each computer has a CAMEO proxy and two remote apps use them to communicate. Look at the following example:
 
