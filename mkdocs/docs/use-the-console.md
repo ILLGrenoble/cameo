@@ -110,18 +110,18 @@ We suppose default values are "localhost", 7000, 10000.
 
 Compact endpoint           | Endpoint 
 ---------------------------|---------
-gamma35                    | tcp://gamma35:7000  
-11333                      | tcp://localhost:11333
-11333:12000                | tcp://localhost:11333:12000 
-:7163                      | tcp://localhost:7163
-:                          | tcp://localhost:7000
-gamma35:7163               | tcp://gamma35:7163
-172.168.19.90:7163         | tcp://172.168.19.90:7163
-::                         | tcp://localhost:7000:10000
-::12000                    | tcp://localhost:7000:12000
-:11333:12000               | tcp://localhost:11333:12000
-gamma35:7163:12000         | tcp://gamma35:7163:12000
-gamma35::12000             | tcp://gamma35:7000:12000
-gamma35::                  | tcp://gamma35:7000:10000
-:7163:                     | tcp://localhost:7163:10000
+`gamma35`                 | `tcp://gamma35:7000`
+`11333`                   | `tcp://localhost:11333`
+`11333:12000`            | `tcp://localhost:11333:12000` 
+`:7163`                   | `tcp://localhost:7163`
+`:`                       | `tcp://localhost:7000`
+`gamma35:7163`           | `tcp://gamma35:7163`
+`172.168.19.90:7163`     | `tcp://172.168.19.90:7163`
+`::`                       | `tcp://localhost:7000:10000`
+`::12000`                 | `tcp://localhost:7000:12000`
+`:11333:12000`            | `tcp://localhost:11333:12000`
+`gamma35:7163:12000`     | `tcp://gamma35:7163:12000`
+`gamma35::12000`         | `tcp://gamma35:7000:12000`
+`gamma35::`               | `tcp://gamma35:7000:10000`
+`:7163:`                  | `tcp://localhost:7163:10000`
 
