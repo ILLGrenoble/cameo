@@ -72,7 +72,7 @@ cmo -e tcp://localhost:7000 connect -s subpubjava
 
 ## Console settings and compact endpoints
 
-Some default settings can be defined in the *.cameo/console.toml* in your home directory.
+Some default settings can be defined in the file *.cameo/console.toml* in your home directory.
 Example of file:
 
 
